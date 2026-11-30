@@ -40,7 +40,7 @@ const VERI_KATEGORILERI: [string, string][] = [
   ],
   ["Hukuki işlem", "Tebligatlar, ihtarnameler, dava ve icra süreçlerine ilişkin bilgiler"],
   ["İşlem güvenliği", "IP adresi, site erişim kayıtları"],
-  ["Görsel kayıt", "Ofis alanlarındaki kamera kayıtları (kamera sistemi bulunması halinde)"],
+  ["Görsel kayıt", "Ofis alanlarındaki kamera kayıtları"],
 ];
 
 const AMACLAR: [string, string][] = [
@@ -62,7 +62,7 @@ const AMACLAR: [string, string][] = [
   ["Ofis ve site güvenliğinin sağlanması", "(f) Meşru menfaat"],
   [
     "Misafirlerin karşılanması ve ağırlanması",
-    "(c) Sözleşmenin ifası (müşteriyle olan sözleşme); (f) Meşru menfaat",
+    "(c) Sözleşmenin ifası; (f) Meşru menfaat",
   ],
 ];
 
@@ -81,7 +81,7 @@ const SAKLAMA: [string, string][] = [
   ["Sözleşmeye dönüşmeyen teklif ve bilgi talepleri", "Talepten itibaren 1 yıl"],
   [
     "Kamera kayıtları",
-    "30 gün (bir olayla ilgili olarak gerekmesi halinde olayın sonuçlanmasına kadar)",
+    "30 gün",
   ],
 ];
 
@@ -194,8 +194,8 @@ export default function KvkkAydinlatmaMetniPage() {
               <h2 className={h2}>5. Toplama yöntemi</h2>
               <p>
                 Kişisel verileriniz; sözleşme ve eklerinin imzalanması, e-posta, telefon, WhatsApp,
-                konseptofis.com üzerindeki formlar, ofisimizde yüz yüze görüşmeler ve kamera sistemi
-                bulunması halinde kamera kayıtları aracılığıyla, otomatik, kısmen otomatik ve otomatik
+                konseptofis.com üzerindeki formlar, ofisimizde yüz yüze görüşmeler ve kamera kayıtları
+                aracılığıyla, otomatik, kısmen otomatik ve otomatik
                 olmayan yollarla, 4. bölümde belirtilen hukuki sebeplere dayanılarak toplanmaktadır.
               </p>
 
@@ -212,18 +212,13 @@ export default function KvkkAydinlatmaMetniPage() {
 
               <h2 className={h2}>7. Yurt dışına aktarım</h2>
               <p>
-                Barındırma, veritabanı, e-posta, mesajlaşma ve reklam ölçümü hizmetlerini, sunucuları
-                yurt dışında bulunan hizmet sağlayıcılardan almaktayız. Bu nedenle kimlik, iletişim,
-                müşteri işlem ve işlem güvenliği verileriniz, söz konusu hizmetlerin sunulması
-                amacıyla yurt dışına aktarılabilmektedir.
-              </p>
-              <p>
-                Bu aktarım, Kanun&apos;un 9. maddesinin 6. fıkrasının (a) bendi uyarınca{" "}
+                Kişisel verileriniz, 4. bölümde belirtilen amaçlarla sınırlı olarak ve Kanun&apos;un 9.
+                maddesine uygun şekilde yurt dışına aktarılabilecektir. Bu aktarım, Kanun&apos;un 9.
+                maddesinin 6. fıkrasının (a) bendi uyarınca{" "}
                 <Link href="/acik-riza-onayi/" className={linkClass}>
                   açık rızanıza
                 </Link>{" "}
-                dayanılarak gerçekleştirilir. Aktarımın yapıldığı ülkelerde Türkiye&apos;dekine
-                eşdeğer bir koruma düzeyi bulunmayabilir. Açık rızanızı dilediğiniz zaman
+                dayanılarak gerçekleştirilir. Açık rızanızı dilediğiniz zaman
                 iletisim@konseptofis.com adresine bildirerek geri alabilirsiniz.
               </p>
 

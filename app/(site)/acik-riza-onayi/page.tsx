@@ -46,10 +46,9 @@ export default function AcikRizaOnayiPage() {
                 <Link href="/kvkk-kapsaminda-aydinlatma-metni/" className={linkClass}>
                   KVKK Aydınlatma Metni
                 </Link>
-                &apos;ni okudum. Kimlik, iletişim, müşteri işlem ve işlem güvenliği verilerimin;
-                barındırma, veritabanı, e-posta, mesajlaşma ve reklam ölçümü hizmetlerinin sunulması
-                amacıyla sunucuları yurt dışında bulunan hizmet sağlayıcılara aktarılmasına, bu
-                ülkelerde Türkiye&apos;dekine eşdeğer bir koruma düzeyi bulunmayabileceği konusunda
+                &apos;ni okudum. Kişisel verilerimin, Aydınlatma Metni&apos;nde belirtilen amaçlarla
+                sınırlı olarak yurt dışına aktarılmasına, aktarımın yapılacağı ülkelerde
+                Türkiye&apos;dekine eşdeğer bir koruma düzeyi bulunmayabileceği konusunda
                 bilgilendirilmiş olarak, 6698 sayılı Kanun&apos;un 9. maddesinin 6. fıkrasının (a)
                 bendi uyarınca açık rıza veriyorum.
               </p>
