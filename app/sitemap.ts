@@ -33,10 +33,11 @@ const PAGE_LASTMOD: Record<string, string> = {
   "/hakkimizda": "2026-08-13",
   "/sik-sorulan-sorular": "2026-10-01",
   "/blog": "2026-08-13",
-  "/kullanim-kosullari": "2026-06-01",
-  "/acik-riza-onayi": "2026-06-01",
-  "/kvkk-basvuru-formu": "2026-06-01",
-  "/kvkk-kapsaminda-aydinlatma-metni": "2026-06-01",
+  "/kullanim-kosullari": "2026-11-30",
+  "/hizmet-ve-iade-kosullari": "2026-11-30",
+  "/acik-riza-onayi": "2026-11-30",
+  "/kvkk-basvuru-formu": "2026-11-30",
+  "/kvkk-kapsaminda-aydinlatma-metni": "2026-11-30",
 };
 
 function lastModifiedFor(path: string): Date | undefined {
@@ -57,6 +58,7 @@ const CORE_PAGES: readonly {
   { path: "/sik-sorulan-sorular", changeFrequency: "monthly", priority: 0.85 },
   { path: "/blog", changeFrequency: "daily", priority: 0.86 },
   { path: "/kullanim-kosullari", changeFrequency: "yearly", priority: 0.5 },
+  { path: "/hizmet-ve-iade-kosullari", changeFrequency: "yearly", priority: 0.5 },
   { path: "/acik-riza-onayi", changeFrequency: "yearly", priority: 0.5 },
   { path: "/kvkk-basvuru-formu", changeFrequency: "yearly", priority: 0.55 },
   { path: "/kvkk-kapsaminda-aydinlatma-metni", changeFrequency: "yearly", priority: 0.55 },

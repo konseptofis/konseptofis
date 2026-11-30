@@ -157,8 +157,9 @@ export default function KvkkBasvuruClient() {
           </h2>
 
           <p className="mb-8 text-[16px] leading-relaxed text-gray-600">
-            Aşağıdaki form, kişisel verilerinizle ilgili KVKK kapsamındaki taleplerinizi Şirketimize
-            iletmeniz içindir.
+            Bu form aracılığıyla, veri sorumlusu Konsept Grup Ofis Hizmetleri Danışmanlık Ltd.
+            Şti.&apos;ye 6698 sayılı Kanun&apos;un 11. maddesindeki haklarınıza ilişkin başvuruda
+            bulunabilirsiniz. Başvurunuz en geç 30 gün içinde sonuçlandırılır.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-8">
@@ -192,6 +193,9 @@ export default function KvkkBasvuruClient() {
                   className={inputClass}
                   placeholder="11 hane"
                 />
+                <p className="mt-1 text-[13px] text-gray-500">
+                  İsteğe bağlıdır; kimliğinizin doğrulanabilmesi için talep edilmektedir.
+                </p>
               </div>
               <div>
                 <label htmlFor="kvkk-phone" className={labelClass}>
@@ -509,8 +513,8 @@ export default function KvkkBasvuruClient() {
                   className="mt-1 h-4 w-4 rounded border-[#e5e5e5] text-[#0b7041] focus:ring-[#0b7041]"
                 />
                 <span>
-                  Verdiğim bilgilerin doğru ve güncel olduğunu beyan eder; yukarıdaki uyarı metnini
-                  ve yasal metin bağlantılarını incelediğimi kabul ederim. *
+                  Bu formda verdiğim bilgilerin doğru ve güncel olduğunu beyan ederim. KVKK
+                  Aydınlatma Metni&apos;ni okudum. *
                 </span>
               </label>
             </fieldset>

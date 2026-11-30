@@ -9,7 +9,7 @@ export const CONTACT_SOURCE_QUICK_QUOTE = "Hızlı Teklif";
 export const CONTACT_SOURCE_DEFAULT = "İletişim Formu";
 
 export const KVKK_CONSENT_ERROR =
-  "Devam edebilmek için KVKK Aydınlatma Metni'ni ve Açık Rıza Onayı'nı kabul etmeniz gerekmektedir.";
+  "Devam edebilmek için KVKK Aydınlatma Metni'ni okuduğunuzu ve Açık Rıza Onayı'nı verdiğinizi işaretlemeniz gerekmektedir.";
 
 /** Basit TR telefon kontrolü: en az 10 rakam */
 export function isValidPhone(phone: string): boolean {

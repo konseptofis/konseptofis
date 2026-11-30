@@ -10,6 +10,7 @@ const LEGAL_LINKS = [
   { href: "/acik-riza-onayi/", label: "Açık Rıza Onayı" },
   { href: "/kvkk-basvuru-formu/", label: "KVKK Başvuru Formu" },
   { href: "/kullanim-kosullari/", label: "Kullanım Koşulları" },
+  { href: "/hizmet-ve-iade-kosullari/", label: "Hizmet ve İade Koşulları" },
 ] as const;
 
 const QUICK_LINKS = [
