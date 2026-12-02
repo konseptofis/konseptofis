@@ -241,7 +241,8 @@ export default function KvkkAydinlatmaMetniPage() {
               <p>
                 Reklam ölçümü kapsamındaki veriler, Google Ads hizmetinin sağlayıcıları Google Ireland
                 Limited (İrlanda) ve Google LLC&apos;ye (ABD) aktarılmaktadır. Google, IP adreslerini
-                toplama sırasında kısaltmaktadır.
+                toplama sırasında kısaltmaktadır. Bu aktarım, Kanun&apos;un 9. maddesinde öngörülen
+                aktarım şartlarına uygun olarak gerçekleştirilmektedir.
               </p>
 
               <h2 className={h2}>8. Saklama süreleri</h2>
