@@ -41,6 +41,10 @@ const VERI_KATEGORILERI: [string, string][] = [
   ["Hukuki işlem", "Tebligatlar, ihtarnameler, dava ve icra süreçlerine ilişkin bilgiler"],
   ["İşlem güvenliği", "IP adresi, site erişim kayıtları"],
   ["Görsel kayıt", "Ofis alanlarındaki kamera kayıtları"],
+  [
+    "Pazarlama",
+    "Google reklamı üzerinden sitemize gelmeniz halinde reklam tıklama kimliği (GCLID), ziyaret edilen sayfa adresi, tarayıcı ve cihaz bilgisi ile sitemizdeki WhatsApp, telefon ve iletişim formu butonlarına yapılan tıklamalar",
+  ],
 ];
 
 const AMACLAR: [string, string][] = [
@@ -64,6 +68,10 @@ const AMACLAR: [string, string][] = [
     "Misafirlerin karşılanması ve ağırlanması",
     "(c) Sözleşmenin ifası; (f) Meşru menfaat",
   ],
+  [
+    "Reklam kampanyalarımızın etkinliğinin ölçülmesi ve reklam bütçesinin verimli kullanılması",
+    "(f) Meşru menfaat",
+  ],
 ];
 
 const YURT_ICI_ALICILAR = [
@@ -82,6 +90,10 @@ const SAKLAMA: [string, string][] = [
   [
     "Kamera kayıtları",
     "30 gün",
+  ],
+  [
+    "Reklam ölçüm verileri",
+    "Ölçüm amacının gerektirdiği süre boyunca, Google Ads hizmetinin saklama koşullarına uygun olarak",
   ],
 ];
 
@@ -123,7 +135,7 @@ export default function KvkkAydinlatmaMetniPage() {
         >
           <div className="mx-auto max-w-3xl">
             <div className="space-y-4 text-[16px] leading-relaxed text-gray-600">
-              <p className="text-[14px] italic">Son güncelleme: 30.11.2026</p>
+              <p className="text-[14px] italic">Son güncelleme: 02.12.2026</p>
               <p>
                 Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu&apos;nun (&quot;Kanun&quot;)
                 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve
@@ -198,6 +210,11 @@ export default function KvkkAydinlatmaMetniPage() {
                 aracılığıyla, otomatik, kısmen otomatik ve otomatik
                 olmayan yollarla, 4. bölümde belirtilen hukuki sebeplere dayanılarak toplanmaktadır.
               </p>
+              <p>
+                Reklam ölçümüne ilişkin veriler, sitemizdeki Google Ads dönüşüm ölçüm etiketi
+                aracılığıyla otomatik yollarla toplanır. Sitemizde reklam veya analitik amaçlı çerez
+                kullanılmaz; cihazınıza bu amaçla herhangi bir bilgi kaydedilmez.
+              </p>
 
               <h2 className={h2}>6. Yurt içine aktarım</h2>
               <p>
@@ -220,6 +237,12 @@ export default function KvkkAydinlatmaMetniPage() {
                 </Link>{" "}
                 dayanılarak gerçekleştirilir. Açık rızanızı dilediğiniz zaman
                 iletisim@konseptofis.com adresine bildirerek geri alabilirsiniz.
+              </p>
+              <p>
+                Reklam ölçümü kapsamındaki veriler, Google Ads hizmetinin sağlayıcıları Google Ireland
+                Limited (İrlanda) ve Google LLC&apos;ye (ABD) aktarılmaktadır. Google, IP adreslerini
+                toplama sırasında kısaltmaktadır. Bu aktarım, Kanun&apos;un 9. maddesinde öngörülen
+                aktarım şartlarına uygun olarak gerçekleştirilmektedir.
               </p>
 
               <h2 className={h2}>8. Saklama süreleri</h2>
