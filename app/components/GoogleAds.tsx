@@ -32,13 +32,13 @@ function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
 gtag('consent', 'default', {
   ad_storage: 'denied',
-  ad_user_data: 'denied',
+  ad_user_data: 'granted',
   ad_personalization: 'denied',
   analytics_storage: 'denied',
   functionality_storage: 'denied',
   personalization_storage: 'denied'
 });
-gtag('set', 'ads_data_redaction', true);
+gtag('set', 'ads_data_redaction', false);
 gtag('set', 'url_passthrough', true);
 gtag('js', new Date());
 gtag('config', '${GOOGLE_ADS_ID}');`}
