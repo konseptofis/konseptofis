@@ -43,13 +43,15 @@ const WP_SERVICE_REDIRECTS: readonly { source: string; destination: string }[] =
     source: "/service/toplanti-odasi-hizmeti",
     destination: "/hizmetlerimiz/toplanti-odasi-kiralama",
   },
+  { source: "/service/sanal-ofis", destination: "/hizmetlerimiz/cankaya-sanal-ofis" },
+  { source: "/service/toplanti-odasi", destination: "/hizmetlerimiz/toplanti-odasi-kiralama" },
 ];
 
 /** WordPress /category/… → yeni rotalar (iç içe path en üstte, spesifik önce). */
 const WP_CATEGORY_REDIRECTS: readonly { source: string; destination: string }[] = [
   {
     source: "/category/is-fikirleri/online-is-fikirleri",
-    destination: "/kategori/online-is-fikirleri",
+    destination: "/kategori/girisimcilik-ve-is-fikirleri",
   },
   {
     source: "/category/sanal-ofis",
@@ -57,11 +59,11 @@ const WP_CATEGORY_REDIRECTS: readonly { source: string; destination: string }[] 
   },
   {
     source: "/category/ticaret",
-    destination: "/kategori/ticaret",
+    destination: "/kategori/e-ticaret-ve-pazaryerleri",
   },
   {
     source: "/category/is-fikirleri",
-    destination: "/kategori/is-fikirleri",
+    destination: "/kategori/girisimcilik-ve-is-fikirleri",
   },
 ];
 
@@ -79,7 +81,11 @@ const MISC_LEGACY_REDIRECTS: readonly { source: string; destination: string }[] 
   // Eski WordPress'te 's' düşmüş typo slug → doğru şahıs şirketi yazısı.
   {
     source: "/ahis-sirketi-kurmak-sahis-sirketi-nasil-kurulur-2026",
-    destination: "/sahis-sirketi-kurmak-sahis-sirketi-nasil-kurulur-2026",
+    destination: "/sahis-sirketi-kurmak-sahis-sirketi-nasil-kurulur",
+  },
+  {
+    source: "/sahis-sirketi-kurmak-sahis-sirketi-nasil-kurulur-2026",
+    destination: "/sahis-sirketi-kurmak-sahis-sirketi-nasil-kurulur",
   },
   {
     source: "/e-ticaret-nasil-yapilir",
@@ -93,6 +99,7 @@ const HAZIR_OFIS_REDIRECTS: readonly { source: string; destination: string }[] =
     source: "/hizmetlerimiz/hazir-ofis-kiralama",
     destination: "/hizmetlerimiz/makam-odasi-kiralama",
   },
+  { source: "/hazir-ofis", destination: "/hizmetlerimiz/makam-odasi-kiralama" },
   {
     source: "/hizmetlerimiz/hazir-ofis-hizmeti",
     destination: "/hizmetlerimiz/makam-odasi-kiralama",
