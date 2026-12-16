@@ -73,7 +73,7 @@ export default async function HomePricingSection() {
         <p className="m-0 w-full text-[16px] leading-[1.65] text-[#3D4743]">
           Sanal ofis paketimiz aylık{" "}
           <strong>{prices.sanalMonthlyLabel || "fiyatlar sayfasındaki paket bedeli"}</strong>. Bu
-          fiyata yasal iş adresi, posta, kargo ve tebligat takibi, profesyonel telefon hattı ve
+          fiyata yasal iş adresi, posta, kargo ve tebligat takibi ile
           Mahall Ankara&apos;daki adres prestiji dahildir. Stopaj, bina aidatı, elektrik, su veya
           internet faturası ödemezsiniz; ödediğiniz tutar faturalı ve gider olarak gösterilebilir.
           Yıllık sanal ofis abonelerimiz toplantı odası ve makam odasını saatlik{" "}

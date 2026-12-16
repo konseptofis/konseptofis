@@ -25,7 +25,7 @@ CREATE POLICY "Public can read pricing_plans"
 INSERT INTO public.pricing_plans (title, price, period, kdv, features, order_index)
 SELECT t.title, t.price, t.period, t.kdv, t.features, t.order_index
 FROM (VALUES
-  ('Sanal Ofis'::text, '800'::text, 'aylık'::text, '+ KDV'::text, '["Yasal Adres","Posta, Kargo ve Tebligat Takibi","Profesyonel Telefon Hattı*","Prestijli Lokasyon","Stopaj Ödemesiz","Aidat Ödemesiz","Fatura Ödemesiz"]'::jsonb, 0),
+  ('Sanal Ofis'::text, '800'::text, 'aylık'::text, '+ KDV'::text, '["Yasal Adres","Posta, Kargo ve Tebligat Takibi","Prestijli Lokasyon","Stopaj Ödemesiz","Aidat Ödemesiz","Fatura Ödemesiz"]'::jsonb, 0),
   ('Makam Odası'::text, '300'::text, 'saatlik'::text, '+ KDV'::text, '["Birinci Sınıf Mobilyalar","Yüksek Hızlı Fiber İnternet","Mutfak Kullanımı","Yazıcı Kullanımı","Misafir Karşılama","Güvenlikli Giriş"]'::jsonb, 1),
   ('Toplantı Odası'::text, '300'::text, 'saatlik'::text, '+ KDV'::text, '["Birinci Sınıf Mobilyalar","Yüksek Hızlı Fiber İnternet","Mutfak Kullanımı","Yazıcı Kullanımı","Projeksiyon Kullanımı","Misafir Karşılama","Güvenlikli Giriş"]'::jsonb, 2)
 ) AS t(title, price, period, kdv, features, order_index)
