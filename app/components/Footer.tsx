@@ -165,7 +165,12 @@ export default function Footer() {
                     <span className="mx-2 text-gray-300 select-none" aria-hidden>
                       |
                     </span>
-                  ) : null}
+                  ) : (
+                    // Mobilde alt satırlar baştaki "|" ile başladığı için ilk linki aynı hizaya çeker
+                    <span className="invisible mx-2 select-none sm:hidden" aria-hidden>
+                      |
+                    </span>
+                  )}
                   <Link href={href} className={LINK_CLASS}>
                     {label}
                   </Link>
