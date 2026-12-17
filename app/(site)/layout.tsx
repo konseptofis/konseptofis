@@ -10,10 +10,11 @@ export default function SiteLayout({
   return (
     <>
       <Header />
-      <div className="pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
-        {children}
+      <div>{children}</div>
+      {/* Sabit mobil iletişim çubuğu footer'ın alt satırını (KVKK vb. linkler) kapatmasın */}
+      <div className="bg-white pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
+        <Footer />
       </div>
-      <Footer />
       <MobileContactBar />
       <ScrollToTopButton />
       <GoogleAds />
