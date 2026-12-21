@@ -217,9 +217,13 @@ export async function updatePost(input: UpdateInput) {
   const { data: prev } = await supabase.from("posts").select("slug").eq("id", input.id).maybeSingle();
   const prevSlug = prev?.slug as string | undefined;
 
+  // "Yayına Al" ile kaydedilen yazının tarihi kayıt anı olur (taslaktan ilk yayında da, yayındaki yazı güncellenince de).
+  const isPublishing = input.status === "published";
+
   const { error } = await supabase
     .from("posts")
     .update({
+      ...(isPublishing ? { created_at: new Date().toISOString() } : {}),
       title: input.title,
       slug: input.slug,
       content: input.content ?? null,
