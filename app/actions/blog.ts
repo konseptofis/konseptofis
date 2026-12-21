@@ -214,11 +214,12 @@ export async function clearPostReview(id: string) {
 
 export async function updatePost(input: UpdateInput) {
   const supabase = await createClient();
-  const { data: prev } = await supabase.from("posts").select("slug").eq("id", input.id).maybeSingle();
+  const { data: prev } = await supabase.from("posts").select("slug, status").eq("id", input.id).maybeSingle();
   const prevSlug = prev?.slug as string | undefined;
 
-  // "Yayına Al" ile kaydedilen yazının tarihi kayıt anı olur (taslaktan ilk yayında da, yayındaki yazı güncellenince de).
-  const isPublishing = input.status === "published";
+  // Taslaktan yayına alınan yazının tarihi, taslağın oluşturulduğu gün değil yayın anı olsun.
+  // Yayındaki yazı düzenlenince tarih değişmez (düzenleme tarihi updated_at ile ayrıca tutulur).
+  const isPublishing = prev?.status !== "published" && input.status === "published";
 
   const { error } = await supabase
     .from("posts")
