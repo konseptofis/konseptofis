@@ -14,6 +14,7 @@ const LEGAL_LINKS = [
 ] as const;
 
 const QUICK_LINKS = [
+  { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/fiyatlar", label: "Fiyatlar" },
   { href: "/blog", label: "Blog" },
   { href: "/sik-sorulan-sorular", label: "SSS" },

@@ -96,6 +96,36 @@ function formatDate(iso: string): string {
   });
 }
 
+/** Yazıya özgü sabit bir başlangıç noktası (her yazı farklı yazılara link versin). */
+function slugSeed(slug: string): number {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+function rotate<T>(arr: T[], n: number): T[] {
+  if (arr.length === 0) return arr;
+  const k = n % arr.length;
+  return [...arr.slice(k), ...arr.slice(0, k)];
+}
+
+/**
+ * İlgili yazılar: önce aynı kategoriden, eksik kalırsa diğer yazılardan.
+ * Sıra yazının slug'ına göre döndürülür; böylece her yazı aynı 3 yazıyı göstermez.
+ */
+function pickRelatedPosts<T extends { slug: string; category?: string | null }>(
+  all: T[],
+  current: { slug: string; category?: string | null },
+  count: number
+): T[] {
+  const others = all.filter((p) => p.slug !== current.slug);
+  const cat = current.category?.trim();
+  const sameCategory = cat ? others.filter((p) => p.category?.trim() === cat) : [];
+  const rest = others.filter((p) => !sameCategory.includes(p));
+  const seed = slugSeed(current.slug);
+  return [...rotate(sameCategory, seed), ...rotate(rest, seed)].slice(0, count);
+}
+
 const RELATED_POSTS_GRID =
   "grid grid-cols-[repeat(auto-fill,minmax(min(100%,17.5rem),1fr))] gap-5 sm:gap-6";
 
@@ -108,7 +138,7 @@ export default async function BlogPostRootPage({ params }: Props) {
   const allPublished = await getPublishedPosts();
   const categories = await getCategories();
   const categorySlugLookup = buildCategorySlugLookup(categories);
-  const related = allPublished.filter((p) => p.slug !== slug).slice(0, 3);
+  const related = pickRelatedPosts(allPublished, post, 3);
 
   const { html: contentWithIds, items: tocItems } = post.content
     ? processHeadings(post.content)

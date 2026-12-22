@@ -213,8 +213,9 @@ export default function Header() {
                     {item.label}
                     <ChevronDownIcon className={`h-4 w-4 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} aria-hidden />
                   </button>
-                  {dropdownOpen && (
-                    <div className="absolute left-0 top-full z-50 pt-1">
+                  {/* Linkler her zaman HTML'de kalsın (arama motorları görsün); kapalıyken yalnızca gizlenir. */}
+                  {(
+                    <div className={`absolute left-0 top-full z-50 pt-1 ${dropdownOpen ? "" : "hidden"}`}>
                       <div className="min-w-[180px] rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
                       {item.children.map(({ href, label }) => {
                         const childActive = isPathActive(pathname, href);

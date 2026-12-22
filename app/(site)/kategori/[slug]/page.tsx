@@ -44,8 +44,10 @@ async function getCategorySafe(slug: string) {
   }
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const { page: pageParam } = await searchParams;
+  const page = Math.max(1, parseInt(pageParam ?? "1", 10) || 1);
   const category = await getCategorySafe(slug);
   if (!category) return { title: "Kategori bulunamadı", robots: { index: false, follow: false } };
 
@@ -53,10 +55,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     category.meta_description?.trim() ||
     `${category.name} hakkında güncel yazılar ve rehberler.`;
-  const canonicalPath = `/kategori/${category.slug}`;
+  // Blog listesiyle aynı kural: 2. ve sonraki sayfalar kendi adresini canonical gösterir.
+  const canonicalPath =
+    page > 1 ? `/kategori/${category.slug}?page=${page}` : `/kategori/${category.slug}`;
+  const pagedTitle = page > 1 ? `${title} – Sayfa ${page}` : title;
 
   return {
-    title: { absolute: title },
+    title: { absolute: pagedTitle },
     description,
     alternates: { canonical: canonicalPath },
     openGraph: {
@@ -87,6 +92,7 @@ export default async function CategoryArchivePage({ params, searchParams }: Prop
   const categorySlugLookup = buildCategorySlugLookup(allCategories);
 
   const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
+  if (page > totalPages) notFound();
   const currentPage = Math.max(1, Math.min(page, totalPages));
   const start = (currentPage - 1) * POSTS_PER_PAGE;
   const posts = allPosts.slice(start, start + POSTS_PER_PAGE);

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import PageHeader from "@/app/components/PageHeader";
 import BlogCard from "@/app/components/BlogCard";
@@ -73,6 +74,8 @@ export default async function BlogPage({ searchParams }: Props) {
   const categories = await getCategories();
   const categorySlugLookup = buildCategorySlugLookup(categories);
   const totalPages = Math.max(1, Math.ceil(allPosts.length / BLOG_POSTS_PER_PAGE));
+  // Olmayan sayfa numarası (ör. ?page=99) son sayfanın kopyası olarak 200 dönmesin.
+  if (page > totalPages) notFound();
   const currentPage = Math.max(1, Math.min(page, totalPages));
   const start = (currentPage - 1) * BLOG_POSTS_PER_PAGE;
   const posts = allPosts.slice(start, start + BLOG_POSTS_PER_PAGE);
@@ -95,6 +98,19 @@ export default async function BlogPage({ searchParams }: Props) {
           <h2 id="blog-heading" className="sr-only">
             Sanal ofis ve girişimcilik yazıları
           </h2>
+          {categories.length > 0 && (
+            <nav aria-label="Blog kategorileri" className="mb-8 flex flex-wrap gap-2 sm:mb-10">
+              {categories.map((cat) => (
+                <Link
+                  key={cat.id}
+                  href={`/kategori/${cat.slug}`}
+                  className="rounded-full border border-[#e5e5e5] bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-[#0b7041] hover:bg-[#0b7041]/5 hover:text-[#0b7041]"
+                >
+                  {cat.name}
+                </Link>
+              ))}
+            </nav>
+          )}
           <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <BlogCard
