@@ -558,7 +558,7 @@ const MAKAM_ODASI: ServiceDetailData = {
     {
       question: "Misafirlerim için sekreterya ve karşılama hizmeti var mı?",
       answer:
-        "Kesinlikle. Sizi ziyarete gelen üst düzey konuklarınız, prestijli Mahall Ankara lobimizde profesyonel ekibimiz tarafından karşılanır ve doğrudan makam odanıza yönlendirilir.",
+        "Evet. Karşılama sekreteryamız misafirlerinizi karşılar, makam odanıza buyur eder ve görüşmeniz boyunca çay, kahve ve su servisi yapar.",
     },
     {
       question: "Makam odası kiralama fiyatlarına neler dahildir?",
@@ -656,9 +656,9 @@ const TOPLANTI_ODASI: ServiceDetailData = {
     },
     {
       icon: AcademicCapIcon,
-      title: "Eğitim ve Seminer Verenler",
+      title: "Küçük Grup Eğitimi Verenler",
       paragraph:
-        "Küçük grup eğitimleri ve atölyeler için fiber internet ve sunum altyapılı salon.",
+        "6 kişiye kadar eğitim ve atölyeler için fiber internet ve sunum altyapılı oda.",
     },
     {
       icon: GlobeAltIcon,
@@ -704,14 +704,14 @@ const TOPLANTI_ODASI: ServiceDetailData = {
         "Kiraladığınız toplantı odasında; yüksek hızlı fiber internet, profesyonel sunumlar için büyük ekran (projeksiyon/akıllı TV), beyaz tahta (flipchart) ve ergonomik ofis mobilyaları kullanıma hazırdır. Sadece bilgisayarınızı alıp gelmeniz yeterlidir, tüm teknik altyapı tarafımızca sağlanır.",
     },
     {
-      question: "Kiralık toplantı odalarının kapasitesi kaç kişiliktir?",
+      question: "Toplantı odasının kapasitesi kaç kişiliktir?",
       answer:
-        "Mahall Ankara'daki toplantı odalarımız; ikili müşteri görüşmelerinden, 6 ile 10 kişilik ekip toplantılarına ve sunumlara kadar uygun esnek bir yapıya sahiptir. Toplantıdan önce katılımcı sayınızı belirtmeniz halinde, oda düzeni ekibiniz için en konforlu şekilde hazırlanır.",
+        "Mahall Ankara'daki toplantı odamız 6 kişiliktir. İkili müşteri görüşmeleri, mülakatlar, küçük ekip toplantıları ve sunumlar için uygundur. Toplantıdan önce katılımcı sayınızı belirtmeniz halinde oda düzeni buna göre hazırlanır.",
     },
     {
       question: "Toplantıya katılan misafirlerimiz için ikram ve karşılama hizmeti var mı?",
       answer:
-        "Kesinlikle. Misafirleriniz prestijli lobi alanımızda profesyonel ekibimiz tarafından karşılanır ve toplantı odasına yönlendirilir. Ayrıca toplantı süreniz boyunca sizin ve misafirlerinizin çay, kahve ve su gibi temel ikram ihtiyaçları hizmetimize dahildir.",
+        "Evet. Karşılama sekreteryamız misafirlerinizi karşılar ve toplantı odasına buyur eder. Toplantı süreniz boyunca size ve misafirlerinize yapılan çay, kahve ve su servisi hizmetimize dahildir.",
     },
     {
       question: "Toplantı odası fiyatlarına KDV dahil mi, ek ücret çıkar mı?",
