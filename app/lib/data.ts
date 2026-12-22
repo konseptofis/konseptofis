@@ -50,7 +50,7 @@ export const SITE = {
   },
   social: {
     instagram: "https://www.instagram.com/konseptofis/",
-    facebook: "https://www.facebook.com/profile.php?id=61572999246300",
+    facebook: "https://www.facebook.com/konseptofis/",
     x: "https://x.com/KonseptOfis",
     youtube: "https://www.youtube.com/@KonseptOfis",
     linkedin: "https://www.linkedin.com/company/konseptofis/",
@@ -66,7 +66,7 @@ export const SITE = {
   },
   sameAs: [
     "https://www.instagram.com/konseptofis/",
-    "https://www.facebook.com/profile.php?id=61572999246300",
+    "https://www.facebook.com/konseptofis/",
     "https://maps.app.goo.gl/Lk1V32cY8ji77A5e7",
   ],
 } as const;

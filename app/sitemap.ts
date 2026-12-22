@@ -3,6 +3,7 @@ import { SITE } from "@/app/lib/data";
 import { getPublishedPosts } from "@/app/actions/blog";
 import { getExperts } from "@/app/actions/experts";
 import { getCategories } from "@/app/actions/categories";
+import { buildCategorySlugLookup, resolveCategorySlug } from "@/lib/category-utils";
 import { HIZMET_DETAY_MAP, getServicePagePath } from "@/app/lib/hizmet-detay-data";
 
 /** Yayınlanan içerik değişince sitemap yenilensin (blog, fiyatlar vb.). */
@@ -90,8 +91,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   let blogPosts: MetadataRoute.Sitemap = [];
+  let postCategories: (string | null | undefined)[] = [];
   try {
     const posts = await getPublishedPosts();
+    postCategories = posts.map((post) => post.category);
     const sorted = [...posts].sort(
       (a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
     );
@@ -125,7 +128,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let categoryPages: MetadataRoute.Sitemap = [];
   try {
     const categories = await getCategories();
-    categoryPages = categories.map((cat) => ({
+    const lookup = buildCategorySlugLookup(categories);
+    const usedSlugs = new Set(postCategories.map((name) => resolveCategorySlug(name, lookup)));
+    // Yazısı olmayan (boş) kategori sayfası sitemap'e girmez.
+    categoryPages = categories.filter((cat) => usedSlugs.has(cat.slug)).map((cat) => ({
       url: absoluteUrl(`/kategori/${cat.slug}`),
       lastModified: lastModifiedFor(`/kategori/${cat.slug}`),
       changeFrequency: "weekly" as const,

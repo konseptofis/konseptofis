@@ -73,6 +73,11 @@ export default async function BlogPage({ searchParams }: Props) {
   const allPosts = await getPublishedPosts();
   const categories = await getCategories();
   const categorySlugLookup = buildCategorySlugLookup(categories);
+  // Yazısı olmayan kategori listede görünmez; ilk yazı yayımlanınca kendiliğinden gelir.
+  const usedCategorySlugs = new Set(
+    allPosts.map((p) => resolveCategorySlug(p.category, categorySlugLookup))
+  );
+  const visibleCategories = categories.filter((cat) => usedCategorySlugs.has(cat.slug));
   const totalPages = Math.max(1, Math.ceil(allPosts.length / BLOG_POSTS_PER_PAGE));
   // Olmayan sayfa numarası (ör. ?page=99) son sayfanın kopyası olarak 200 dönmesin.
   if (page > totalPages) notFound();
@@ -98,9 +103,9 @@ export default async function BlogPage({ searchParams }: Props) {
           <h2 id="blog-heading" className="sr-only">
             Sanal ofis ve girişimcilik yazıları
           </h2>
-          {categories.length > 0 && (
+          {visibleCategories.length > 0 && (
             <nav aria-label="Blog kategorileri" className="mb-8 flex flex-wrap gap-2 sm:mb-10">
-              {categories.map((cat) => (
+              {visibleCategories.map((cat) => (
                 <Link
                   key={cat.id}
                   href={`/kategori/${cat.slug}`}
