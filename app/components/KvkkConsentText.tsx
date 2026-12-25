@@ -17,11 +17,11 @@ export default function KvkkConsentText({ className, onLinkClick }: Props) {
       >
         KVKK Aydınlatma Metni
       </Link>
-      &apos;ni okudum;{" "}
+      &apos;ni ve{" "}
       <Link href="/acik-riza-onayi/" className={linkClass} onClick={onLinkClick}>
         Açık Rıza Onayı
-      </Link>{" "}
-      kapsamında verilerimin yurt dışına aktarılmasına onay veriyorum. *
+      </Link>
+      &apos;nı okudum, onay veriyorum. *
     </span>
   );
 }
